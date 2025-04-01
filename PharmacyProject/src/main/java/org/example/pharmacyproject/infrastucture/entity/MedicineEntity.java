@@ -5,10 +5,12 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+//This class maps Java objects to database records
+
 @Entity
 @Table(name="medicines", schema = "pharmacy")
 public class MedicineEntity {
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)  //defines a unique ID that auto-increments
     @Id
     @Column(name="id")
     private long id;
