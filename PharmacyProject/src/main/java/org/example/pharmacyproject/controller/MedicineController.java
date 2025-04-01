@@ -9,13 +9,14 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/api/medicines")
-public class MedicineController {
+//handles HTTP requests related to medicines, it delegates the actual work to the MedicineService
+@RestController // Marks this as a controller
+@RequestMapping("/api/medicines") //defines the base URL for all endpoints
+public class MedicineController { //acts as the entry point for API calls
 
     private final MedicineService medicineService;
 
-    @Autowired
+    @Autowired  // Spring injects MedicineService here
     public MedicineController(MedicineService medicineService) {
         this.medicineService = medicineService;
     }

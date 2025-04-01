@@ -7,11 +7,16 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
+// Responsible for business logic.
+// It interacts with the database via the MedicineRepository and ensures validation
+
+@Service // Marks this as a service
 public class MedicineService {
 
     private final MedicineRepository medicineRepository;
 
+    // Spring injects MedicineRepository here
+    //MedicineRepository is injected via constructor dependency injection using @Autowired.
     @Autowired
     public MedicineService(MedicineRepository medicineRepository) {
         this.medicineRepository = medicineRepository;
