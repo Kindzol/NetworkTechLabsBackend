@@ -1,16 +1,14 @@
 package org.example.pharmacyproject;
 
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.Future;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class MedicineDTO {
 
-    @NotBlank(message = "Serial number is required")
+    @Size(max = 20, message = "Serial number cannot exceed 20 characters")
+    @Pattern(regexp = "^[a-zA-Z0-9]*$", message = "Serial number must contain only alphanumeric characters")
     private String serialNumber;
 
     @NotBlank(message = "Name is required")
