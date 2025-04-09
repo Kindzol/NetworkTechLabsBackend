@@ -1,7 +1,7 @@
 package org.example.pharmacyproject.controller;
 
 import jakarta.validation.Valid;
-import org.example.pharmacyproject.MedicineDTO;
+import org.example.pharmacyproject.controller.dto.MedicineDTO;
 import org.example.pharmacyproject.infrastucture.entity.MedicineEntity;
 import org.example.pharmacyproject.service.MedicineService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,6 +40,42 @@ public class MedicineController { //acts as the entry point for API calls
 //        var newMedicine = medicineService.create(medicine);
 //        return new ResponseEntity<>(newMedicine, HttpStatus.CREATED);
 //    }
+
+//    @GetMapping
+//    public List<MedicineDTO> getAllMedicines() {
+//        return medicineService.getAll().stream().map(medicine -> {
+//            MedicineDTO dto = new MedicineDTO();
+//            dto.setSerialNumber(medicine.getSerialNumber());
+//            dto.setName(medicine.getName());
+//            dto.setCategory(medicine.getCategory());
+//            dto.setManufacturer(medicine.getManufacturer());
+//            dto.setDescription(medicine.getDescription());
+//            dto.setExpirationDate(medicine.getExpirationDate());
+//            dto.setDosageForm(medicine.getDosageForm());
+//            dto.setStrength(medicine.getStrength());
+//            dto.setIngredients(medicine.getIngredients());
+//            dto.setPrice(medicine.getPrice());
+//            return dto;
+//        }).toList();
+//    }
+//
+//    @GetMapping("/{id}")
+//    public MedicineDTO getOne(@PathVariable long id) {
+//        MedicineEntity medicine = medicineService.getOne(id);
+//        MedicineDTO dto = new MedicineDTO();
+//        dto.setSerialNumber(medicine.getSerialNumber());
+//        dto.setName(medicine.getName());
+//        dto.setCategory(medicine.getCategory());
+//        dto.setManufacturer(medicine.getManufacturer());
+//        dto.setDescription(medicine.getDescription());
+//        dto.setExpirationDate(medicine.getExpirationDate());
+//        dto.setDosageForm(medicine.getDosageForm());
+//        dto.setStrength(medicine.getStrength());
+//        dto.setIngredients(medicine.getIngredients());
+//        dto.setPrice(medicine.getPrice());
+//        return dto;
+//    }
+
 
     @PostMapping
     public ResponseEntity<MedicineEntity> create(@Valid @RequestBody MedicineDTO medicineDTO) {

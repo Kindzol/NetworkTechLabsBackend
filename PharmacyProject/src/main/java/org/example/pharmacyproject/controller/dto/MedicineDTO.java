@@ -1,4 +1,4 @@
-package org.example.pharmacyproject;
+package org.example.pharmacyproject.controller.dto;
 
 import jakarta.validation.constraints.*;
 

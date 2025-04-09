@@ -26,7 +26,7 @@ public class MedicineService {
         return medicineRepository.findAll();
     }
     public MedicineEntity getOne(long id) {
-        return medicineRepository.findById(id).orElse(null);
+        return medicineRepository.findById(id).orElseThrow(() -> new IllegalStateException("Medicine with id " + id + " does not exist"));
     }
     public MedicineEntity create(MedicineEntity medicine) {
         return medicineRepository.save(medicine);
