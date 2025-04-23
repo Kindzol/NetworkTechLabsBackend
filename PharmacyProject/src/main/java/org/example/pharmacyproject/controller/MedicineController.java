@@ -7,6 +7,7 @@ import org.example.pharmacyproject.service.MedicineService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +16,7 @@ import java.util.List;
 //handles HTTP requests related to medicines, it delegates the actual work to the MedicineService
 @RestController // Marks this as a controller
 @RequestMapping("/api/medicines") //defines the base URL for all endpoints
+@PreAuthorize("isAuthenticated()") //requires authentication for all endpoints
 @Validated
 public class MedicineController { //acts as the entry point for API calls
 
@@ -30,7 +32,8 @@ public class MedicineController { //acts as the entry point for API calls
         return medicineService.getAll();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping(value = "/{id}")
+    @PreAuthorize("permitAll()")
     public MedicineEntity getOne(@PathVariable long id) {
         return medicineService.getOne(id);
     }

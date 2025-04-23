@@ -5,7 +5,7 @@ import org.example.pharmacyproject.controller.dto.UserResponseDto;
 import org.example.pharmacyproject.infrastucture.entity.UserEntity;
 import org.example.pharmacyproject.infrastucture.repository.IUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 
@@ -14,15 +14,17 @@ public class UserService {
 
     private final IUserRepository userRepository;
 
+    private final PasswordEncoder passwordEncoder;
+
     @Autowired
-    public UserService(IUserRepository userRepository) {
+    public UserService(IUserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public CreateUserResponseDto createUser(CreateUserResponseDto userDto){
         var userEntity = new UserEntity();
 
-        BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
         var hashedPassword = passwordEncoder.encode(userDto.getPassword());
 
@@ -33,7 +35,7 @@ public class UserService {
         return new CreateUserResponseDto(savedUser.getUsername(), savedUser.getPassword(), savedUser.getId());
     }
 
-    public UserResponseDto getUserById(Long id) {
+    public UserResponseDto getUser(Long id) {
         var user=userRepository.findById(id).orElseThrow(()->new RuntimeException("User not found"));
         return new UserResponseDto(user.getId(), user.getUsername());
     }

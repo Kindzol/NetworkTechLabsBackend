@@ -19,7 +19,7 @@ public class UserController {
 
     @GetMapping("/{id}")
     public UserResponseDto getUser(@PathVariable Long id) {
-       return userService.getUserById(id);
+       return userService.getUser(id);
     }
 
     @PostMapping
