@@ -2,12 +2,12 @@ package org.example.pharmacyproject.service;
 
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.example.pharmacyproject.infrastucture.entity.UserEntity;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
-
-import static java.security.KeyRep.Type.SECRET;
 
 @Service
 public class JwtService {
@@ -16,16 +16,18 @@ public class JwtService {
     // The actual implementation of JWT generation and validation would go here.
     // For now, we can just create a placeholder method.
 
-    private final long TOKEN_VALIDITY_MILLIS = 1000 * 60 * 60;// 1 hour
+    @Value("${security.token.validity}")
+    private long TOKEN_VALIDITY_MILLIS;
 
-    private  final String SECRET="bcbckasbclusdbclsblckbknslzbcnlksdbcfesgifridvh";
+    @Value("${security.token.secret}")
+    private String SECRET_KEY;
 
-    public String generateToken(String username) {
+    public String createToken(UserEntity user) {
         var now =System.currentTimeMillis();
 
         var token=Jwts.builder()
-                .subject(username)//can be id
-                .claim("role", "user")
+                .subject(user.getUsername())//can be id
+                .claim("id", user.getId())
                 .issuedAt(new Date(now))
                 .expiration(new Date(now + TOKEN_VALIDITY_MILLIS))
                 .signWith(generateKey())
@@ -36,7 +38,7 @@ public class JwtService {
     }
 
     private SecretKey generateKey() {
-        return Keys.hmacShaKeyFor(SECRET.getBytes());
+        return Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
     }
 
 
