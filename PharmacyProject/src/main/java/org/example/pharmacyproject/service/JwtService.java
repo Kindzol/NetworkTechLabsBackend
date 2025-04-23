@@ -1,5 +1,6 @@
 package org.example.pharmacyproject.service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.example.pharmacyproject.infrastucture.entity.UserEntity;
@@ -8,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
+import java.util.function.Function;
 
 @Service
 public class JwtService {
@@ -25,7 +27,7 @@ public class JwtService {
     public String createToken(UserEntity user) {
         var now =System.currentTimeMillis();
 
-        var token=Jwts.builder()
+        return Jwts.builder()
                 .subject(user.getUsername())//can be id
                 .claim("id", user.getId())
                 .issuedAt(new Date(now))
@@ -33,8 +35,31 @@ public class JwtService {
                 .signWith(generateKey())
                 .compact();
 
-        return token;
+    }
 
+    public boolean verifyToken(String token) {
+        return !isTokenExpired(token);
+    }
+
+    private boolean isTokenExpired(String token) {
+        return getExpirationDate(token).before(new Date());
+    }
+
+    public String getUsername(String token) {
+        return extractClaim(token, Claims::getSubject);
+    }
+
+    public Date getExpirationDate(String token) {
+       return extractClaim(token, Claims::getExpiration);
+    }
+
+    private Claims extractAllClaims(String token) {
+        return Jwts.parser().verifyWith(generateKey()).build().parseSignedClaims(token).getPayload();
+    }
+
+    private <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
+        final var claims = extractAllClaims(token);
+        return claimsResolver.apply(claims);
     }
 
     private SecretKey generateKey() {
