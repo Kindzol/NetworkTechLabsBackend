@@ -5,6 +5,7 @@ import org.example.pharmacyproject.controller.dto.UserResponseDto;
 import org.example.pharmacyproject.infrastucture.entity.UserEntity;
 import org.example.pharmacyproject.infrastucture.repository.IUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -37,6 +38,11 @@ public class UserService {
 
     public UserResponseDto getUser(Long id) {
         var user=userRepository.findById(id).orElseThrow(()->new RuntimeException("User not found"));
+        return new UserResponseDto(user.getId(), user.getUsername());
+    }
+
+    public UserResponseDto getUserByUsername(String username) {
+        var user=userRepository.findByUsername(username).orElseThrow(()->new UsernameNotFoundException("User not found"));
         return new UserResponseDto(user.getId(), user.getUsername());
     }
 }
