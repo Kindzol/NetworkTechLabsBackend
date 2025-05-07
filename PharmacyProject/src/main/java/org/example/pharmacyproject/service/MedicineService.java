@@ -2,6 +2,7 @@ package org.example.pharmacyproject.service;
 
 import org.example.pharmacyproject.infrastucture.entity.MedicineEntity;
 import org.example.pharmacyproject.infrastucture.repository.MedicineRepository;
+import org.example.pharmacyproject.service.errors.MedicineNotFoundError;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -26,14 +27,14 @@ public class MedicineService {
         return medicineRepository.findAll();
     }
     public MedicineEntity getOne(long id) {
-        return medicineRepository.findById(id).orElseThrow(() -> new IllegalStateException("Medicine with id " + id + " does not exist"));
+        return medicineRepository.findById(id).orElseThrow(() -> new MedicineNotFoundError(id));
     }
     public MedicineEntity create(MedicineEntity medicine) {
         return medicineRepository.save(medicine);
     }
     public void delete(long id) {
        if(!medicineRepository.existsById(id)){
-           throw new IllegalStateException("Medicine with id " + id + " does not exist");
+           throw new MedicineNotFoundError(id);
     }
         medicineRepository.deleteById(id);
 }
