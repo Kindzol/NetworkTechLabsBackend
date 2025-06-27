@@ -16,6 +16,7 @@ import java.util.List;
 //handles HTTP requests related to medicines, it delegates the actual work to the MedicineService
 @RestController // Marks this as a controller
 @RequestMapping("/api/medicines") //defines the base URL for all endpoints
+@CrossOrigin(origins = "http://localhost:3000")
 @PreAuthorize("isAuthenticated()") //requires authentication for all endpoints
 @Validated
 public class MedicineController { //acts as the entry point for API calls
