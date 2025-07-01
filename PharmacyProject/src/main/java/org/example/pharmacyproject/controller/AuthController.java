@@ -26,4 +26,10 @@ public class AuthController {
     public LoginResponseDto login(@RequestBody LoginRequestDto loginRequestDto) {
         return authService.login(loginRequestDto);
     }
+
+    public static class InvalidLoginException extends RuntimeException {
+        public InvalidLoginException(String message) {
+            super(message);
+        }
+    }
 }

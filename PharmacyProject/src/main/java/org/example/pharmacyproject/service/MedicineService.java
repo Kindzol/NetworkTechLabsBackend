@@ -1,5 +1,7 @@
 package org.example.pharmacyproject.service;
 
+import jakarta.persistence.EntityNotFoundException;
+import org.example.pharmacyproject.controller.dto.MedicineDTO;
 import org.example.pharmacyproject.infrastucture.entity.MedicineEntity;
 import org.example.pharmacyproject.infrastucture.repository.MedicineRepository;
 import org.example.pharmacyproject.service.errors.MedicineNotFoundError;
@@ -38,4 +40,20 @@ public class MedicineService {
     }
         medicineRepository.deleteById(id);
 }
+
+    public MedicineEntity update(long id, MedicineDTO dto) {
+        MedicineEntity medicine = medicineRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Medicine not found"));
+        medicine.setSerialNumber(dto.getSerialNumber());
+        medicine.setName(dto.getName());
+        medicine.setCategory(dto.getCategory());
+        medicine.setManufacturer(dto.getManufacturer());
+        medicine.setDescription(dto.getDescription());
+        medicine.setExpirationDate(dto.getExpirationDate());
+        medicine.setDosageForm(dto.getDosageForm());
+        medicine.setStrength(dto.getStrength());
+        medicine.setIngredients(dto.getIngredients());
+        medicine.setPrice(dto.getPrice());
+        return medicineRepository.save(medicine);
+    }
 }

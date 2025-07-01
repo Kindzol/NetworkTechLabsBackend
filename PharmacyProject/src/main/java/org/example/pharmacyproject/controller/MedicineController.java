@@ -104,4 +104,12 @@ public class MedicineController { //acts as the entry point for API calls
         medicineService.delete(id);
         return ResponseEntity.noContent().build();
     }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<MedicineEntity> update(
+            @PathVariable long id,
+            @Valid @RequestBody MedicineDTO medicineDTO) {
+        MedicineEntity updated = medicineService.update(id, medicineDTO);
+        return ResponseEntity.ok(updated);
+    }
 }
