@@ -1,4 +1,4 @@
-package org.example.pharmacyproject;
+package org.example.pharmacyproject.service.errors;
 
 import org.example.pharmacyproject.controller.AuthController;
 import org.springframework.http.HttpStatus;

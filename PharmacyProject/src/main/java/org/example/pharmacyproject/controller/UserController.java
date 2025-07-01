@@ -1,6 +1,8 @@
 package org.example.pharmacyproject.controller;
 
+import jakarta.validation.Valid;
 import org.example.pharmacyproject.controller.dto.CreateUserResponseDto;
+import org.example.pharmacyproject.controller.dto.UserDTO;
 import org.example.pharmacyproject.controller.dto.UserResponseDto;
 import org.example.pharmacyproject.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,18 +27,9 @@ public class UserController {
     }
 
     @PostMapping
-    public CreateUserResponseDto createUser(@RequestBody CreateUserResponseDto user){
-       return userService.createUser(user);
+    public CreateUserResponseDto createUser(@Valid @RequestBody UserDTO userDto){
+        return userService.createUser(userDto);
     }
-
-//    @PostMapping("/login")
-//    public String loginUser(){
-//        // TODO: Implement the logic to login a user
-//        // create login dto
-//        //create user service with user verification with hashed token
-//        //return user login cto with token
-//        return "token";
-//    }
 
     @GetMapping("/me")
     public UserResponseDto getMe(Principal principal) {
