@@ -14,9 +14,6 @@ import java.util.function.Function;
 @Service
 public class JwtService {
     // This class is responsible for generating and validating JWT tokens.
-    // It will use a secret key to sign the tokens and will also handle token expiration.
-    // The actual implementation of JWT generation and validation would go here.
-    // For now, we can just create a placeholder method.
 
     @Value("${security.token.validity}")
     private long TOKEN_VALIDITY_MILLIS;
